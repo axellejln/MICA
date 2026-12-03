@@ -69,26 +69,14 @@ I did not change the MICA code. I only modified the procedure to fit with my Goo
 ## 5. Input photographs
 I took two photos of me with my iPhone, against a plain wall, indoors : `frontal.jpg` and `profile.jpg` (head turned about 90°, same orientation, similar distance). I did not do any preprocessing (no manual cropping, resizing or filtering).
 
-## 6. Results
-Input given to MICA (crop made by `demo.py`):
-![inputs](results/arcface_inputs.png)
-
-Mesh reconstructed from **frontal.jpg** (views at 0°, 45°, 90°):
-![frontal](results/frontal_views.png)
-
-Mesh reconstructed from **profile.jpg** (views at 0°, 45°, 90°):
-![profile](results/profile_views.png)
-
-The profile photo did not cause a detection or reconstruction failure : the face was detected and a mesh was produced.
-
-## 7. Analysis
+## 6. Analysis
 - **Preserved features :** compared with my pictures, the results from the frontal and the profile photo seem coherent. The global shape of the nose, eyes, lips, chin and ears appear preserved.
 - **Differences and defects :** the meshes show no obvious differences and defects, but it is hard to see differences in details as the views are untextured, without hair and with a neutral expression. As the ears were partly hidden by my hair, they might be less reliable. The lateral lighting and the profile pose could also influence the result. 
 - **Frontal vs profile :** no failure occured for the profile view. Both inputs are plausible and both heads look similar. I can see differences in the shape of the chin or the forehead. My chin this the profile view appear larger than the one is the frontal view and my forehead seems smaller.
 - **Regions not visible :** the region not visible in the photos were the back and top of the head, the ears (partly), the neck, and in the profile photo the far side of the face (second eye and cheek). These regions depend on the method prediction.
 - **Proposed check :** I could take a third photo from another viewpoint (about 45°), then compare it with the mesh rendered at the same angle (face outline and landmarks). A stronger check would be a calibrated 3D scan of my face used as reference.
 
-## 8. Sources and AI assistance
+## 7. Sources and AI assistance
 MICA : Zielonka, W., Bolkart, T., Thies, J., "Towards Metrical Reconstruction of Human Faces", European Conference on Computer Vision (ECCV), 2022. Code : https://github.com/Zielon/MICA
 
 Use of AI assistance (Claude) : assistance with adapting the model for a Google Colab notebook and render_views function

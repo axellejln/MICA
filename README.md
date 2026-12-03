@@ -1,72 +1,94 @@
-<h2 align="center"><b>MICA - Towards Metrical Reconstruction of Human Faces</b></h2>
+# 3D Face Reconstruction from a Single 2D Image (MICA)
+This repository is a fork of the original MICA repository :  https://github.com/Zielon/MICA.git. 
 
-<h4 align="center"><b><a href="https://zielon.github.io/" target="_blank">Wojciech Zielonka</a>, <a href="https://sites.google.com/site/bolkartt/" target="_blank">Timo Bolkart</a>, <a href="https://justusthies.github.io/" target="_blank">Justus Thies</a></b></h4>
+## 1. Method chosen
+I chose **MICA method** (Zielonka, Bolkart, Thies, ECCV 2022). Its main output is to reconstructs the individual facial geometry, which fits the assignment goal : comparing the reconstructed geometry with the observed image. That is why I choose this method and not DECA (expression and fine details) or FaceLift (generative 3D face reconstruction). The outputs of MICA is an untextured FLAME head mesh (5,023 vertices, neutral expression, no hair, no skin colour).
 
-<h6 align="center"><i>Max Planck Institute for Intelligent Systems, Tübingen, Germany</i></h6>
+## 2. Environment
+- Cloud environment : Google Colab, GPU runtime Tesla T4, NVIDIA driver 580.82.07
+- Colab system : Python 3.13, PyTorch 2.14.1
+- MICA environment (conda 26.3.2, installed in Colab with `condacolab`, created from `environment.yml`) : Python 3.9.15, PyTorch 1.13.0 (CUDA available: True).
 
-<h4 align="center">
-<a href="https://youtu.be/vzzEbvv08VA" target="_blank">Video&nbsp</a>
-<a href="https://arxiv.org/pdf/2204.06607.pdf" target="_blank">Paper&nbsp</a>
-<a href="https://zielon.github.io/mica/" target="_blank">Project Website&nbsp</a>
-<a href="https://github.com/Zielon/metrical-tracker" target="_blank">Face Tracker&nbsp</a>
-<a href="https://github.com/Zielon/MICA/tree/master/datasets/" target="_blank"><b>Dataset&nbsp</b></a>
-<a href="https://keeper.mpdl.mpg.de/f/6b12c44378e64738b993/" target="_blank">Supplemental&nbsp</a>
-<a href="mailto:&#109;&#105;&#099;&#097;&#064;&#116;&#117;&#101;&#046;&#109;&#112;&#103;&#046;&#100;&#101;">Email</a>
-</h4>
+## 3. Installation and execution
+I ran everything in a Google Colab notebook. The steps are:
 
-<div align="center"> 
-<img src="documents/teaser.jpg">
-<i style="font-size: 1.05em;">Official Repository for ECCV 2022 paper Towards Metrical Reconstruction of Human Faces</i>
-</div>
-<br>
-
-<div align="center"> 
-&#x26A0 The face tracker is now available under <a href="https://github.com/Zielon/metrical-tracker" target="_blank">Metrical Photometric Tracker&nbsp</a> &#x26A0
-</div>
-
-### Installation
-
-After cloning the repository please install the environment by using attached conda `environment.yml` file with the command 
-``conda env create -f environment.yml``. Additionally, the FLAME2020 model is needed. To obtain it please create an account at the [website](https://flame.is.tue.mpg.de/) download the model and place it in the `/data/pretrained/FLAME2020/` folder. 
-
-You can also simply run the `install.sh` script:
-
-```shell
-git clone https://github.com/Zielon/MICA.git
+**1. Get the code**
+I forked the MICA repository and cloned my fork in my Google Colab notebook :
+```bash
+git clone https://github.com/axellejln/MICA.git
 cd MICA
-./install.sh
 ```
-you will be asked to provide `{flame_user}` and `{flame_password}` for your FLAME account in order to access the file server.
 
-### Pre-trained Models
-
-If you decide to not use the installation script, the pretrained model can be found under the [link](https://drive.google.com/file/d/1bYsI_spptzyuFmfLYqYkcJA6GZWZViNt/view?usp=sharing). After downloading, please place it in the `/data/pretrained/mica.tar` location. Additionally, you will need to provide models for `inisghtface`:
-1) [antelopev2](https://drive.google.com/file/d/16PWKI_RjjbE4_kqpElG-YFqe8FpXjads/view?usp=sharing)
-2) [buffalo_l](https://drive.google.com/file/d/1navJMy0DTr1_DHjLWu1i48owCPvXWfYc/view?usp=sharing)
-
-then you need to unzip them and place in `~/.insightface/models/`. The `install.sh` script does it for you.
-
-### How To Use
-
-To use MICA you can simply run the `demo.py` file. It will process all the images from `demo/input/` folder and create the output destination for each subject with `.ply` mesh, rendered image, and `.npy` FLAME parameters.
-
-### Dataset and Training
-
-The MICA dataset consists of eight smaller datasets for about 2300 subjects under a common FLAME topology. Read more information about how to obtain and use it under the [link](https://github.com/Zielon/MICA/tree/master/datasets/). To train MICA the images from all eight datasets are needed. The repository contains scripts how to generate the Arcface input images as well as the complete list of all the images used for the training. More information can be found [here](https://github.com/Zielon/MICA/tree/master/datasets).
-
-When you train from scratch for Arcface model initialization please download [Glint360K](https://github.com/deepinsight/insightface/tree/master/recognition/arcface_torch) and specify the path to it in the config as `cfg.model.arcface_pretrained_model`.
-
-### Testing
-
-The testing was done using two datasets, [Stirling](http://pics.stir.ac.uk/ESRC/) and [NoW](https://now.is.tue.mpg.de/). In the [model folder](https://github.com/Zielon/MICA/tree/master/models) you can find the corresponding scripts to run testing routine, which generates the meshes. To calculate the NoW challenge error you can use the following [repository](https://github.com/soubhiksanyal/now_evaluation).   
-
-### Citation
-If you use this project in your research please cite MICA:
-```bibtex
-@proceedings{zielonka22mica,
-  author = {Zielonka, Wojciech and Bolkart, Timo and Thies, Justus},
-  title = {Towards Metrical Reconstruction of Human Faces},
-  journal = {European Conference on Computer Vision},
-  year = {2022}
-}
+**2. Create the environment** 
+Colab does not come with conda, so I installed it first with `condacolab` (the kernel restarts after this, which is normal). Then I created the MICA environment from the authors' `environment.yml`, without changing it:
+```bash
+pip install -q condacolab
+conda env create -f environment.yml
 ```
+After this, I had to update one library, otherwise InsightFace crashed with the error `GLIBCXX_3.4.32 not found`:
+```bash
+conda install -n MICA -c conda-forge "libstdcxx-ng>=13" -y
+```
+
+**3. Download the models** 
+The authors' `install.sh` asks for the FLAME login with an interactive prompt, which does not work in a Colab cell, so I did its steps by hand.
+- *FLAME 2020* : I registered at https://flame.is.tue.mpg.de/ and downloaded FLAME2020, and put `generic_model.pkl` in `data/FLAME2020/`. 
+- *MICA weights and InsightFace models* are downloaded with `gdown` (identifiers from `install.sh`:
+```bash
+mkdir -p data/pretrained ~/.insightface/models
+gdown 1bYsI_spptzyuFmfLYqYkcJA6GZWZViNt -O data/pretrained/mica.tar
+gdown 16PWKI_RjjbE4_kqpElG-YFqe8FpXjads -O ~/.insightface/models/antelopev2.zip
+unzip -q -o ~/.insightface/models/antelopev2.zip -d ~/.insightface/models/antelopev2
+gdown 1navJMy0DTr1_DHjLWu1i48owCPvXWfYc -O ~/.insightface/models/buffalo_l.zip
+unzip -q -o ~/.insightface/models/buffalo_l.zip -d ~/.insightface/models/buffalo_l
+```
+
+**4. Reconstruct a face** 
+I created a folder for my photos and manually put them in it. 
+```bash
+mkdir -p my_photos/input_frontal my_photos/input_profile my_photos/originals
+```
+`demo.py` processes every image of the input folder, so I put each photo in its own folder. This keeps the two results separate :
+```bash
+conda run -n MICA --no-capture-output python demo.py -i my_photos/input_frontal -o my_photos/output_frontal -a my_photos/arcface_frontal
+conda run -n MICA --no-capture-output python demo.py -i my_photos/input_profile -o my_photos/output_profile -a my_photos/arcface_profile
+```
+For each photo, the mesh (`mesh.ply`, `mesh.obj`) and `.npy` files are saved in `my_photos/output_<name>/<name>/`, and the face crop given to MICA is saved in `my_photos/arcface_<name>/`.
+
+**5. Show the different views** 
+`demo.py` does not produce any picture, so I wrote a small function, `render_views`, to draw the mesh from three angles (0°, 45°, 90°). It is in the notebook. The images are in `results/`.
+
+## 4. Changes compared with the original project
+I did not change the MICA code. I only modified the procedure to fit with my Google Colab notebook. 
+1. Colab : conda installed with `condacolab`.
+2. `install.sh` was not run as is (it asks for the FLAME login with an interactive `read`, impossible in a Colab cell); its download steps were run by hand.
+3. `gdown <id>` instead of `gdown --id <id>` 
+4. `libstdcxx-ng>=13` installed from conda-forge : the environment's libstdc++ was too old for InsightFace (error `GLIBCXX_3.4.32 not found`).
+5. I added the `render_views` function (matplotlib + trimesh) and the display of the cropped inputs. MICA's `demo.py` saves no images, and its own renderer needs PyTorch3D, which is not in `environment.yml`.
+
+## 5. Input photographs
+I took two photos of me with my iPhone, against a plain wall, indoors : `frontal.jpg` and `profile.jpg` (head turned about 90°, same orientation, similar distance). I did not do any preprocessing (no manual cropping, resizing or filtering).
+
+## 6. Results
+Input given to MICA (crop made by `demo.py`):
+![inputs](results/arcface_inputs.png)
+
+Mesh reconstructed from **frontal.jpg** (views at 0°, 45°, 90°):
+![frontal](results/frontal_views.png)
+
+Mesh reconstructed from **profile.jpg** (views at 0°, 45°, 90°):
+![profile](results/profile_views.png)
+
+The profile photo did not cause a detection or reconstruction failure : the face was detected and a mesh was produced.
+
+## 7. Analysis
+- **Preserved features :** compared with my pictures, the results from the frontal and the profile photo seem coherent. The global shape of the nose, eyes, lips, chin and ears appear preserved.
+- **Differences and defects :** the meshes show no obvious differences and defects, but it is hard to see differences in details as the views are untextured, without hair and with a neutral expression. As the ears were partly hidden by my hair, they might be less reliable. The lateral lighting and the profile pose could also influence the result. 
+- **Frontal vs profile :** no failure occured for the profile view. Both inputs are plausible and both heads look similar. I can see differences in the shape of the chin or the forehead. My chin this the profile view appear larger than the one is the frontal view and my forehead seems smaller.
+- **Regions not visible :** the region not visible in the photos were the back and top of the head, the ears (partly), the neck, and in the profile photo the far side of the face (second eye and cheek). These regions depend on the method prediction.
+- **Proposed check :** I could take a third photo from another viewpoint (about 45°), then compare it with the mesh rendered at the same angle (face outline and landmarks). A stronger check would be a calibrated 3D scan of my face used as reference.
+
+## 8. Sources and AI assistance
+MICA : Zielonka, W., Bolkart, T., Thies, J., "Towards Metrical Reconstruction of Human Faces", European Conference on Computer Vision (ECCV), 2022. Code : https://github.com/Zielon/MICA
+
+Use of AI assistance (Claude) : assistance with adapting the model for a Google Colab notebook and render_views function
